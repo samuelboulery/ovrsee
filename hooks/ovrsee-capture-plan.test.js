@@ -1,8 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync, utimesSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync, utimesSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { planFrom, planPathFromTranscript } from './ovrsee-capture-plan.js'
 
@@ -150,4 +152,35 @@ test('planFrom rend null quand le dossier des plans est vide', () => {
   planDirJetable()
 
   assert.equal(planFrom({ tool_input: {} }), null)
+})
+
+// --- garde « projet non équipé » ---------------------------------------------
+
+/** Lance le hook comme Claude Code, sur un dépôt git jetable, registre isolé. */
+const lancerHook = cwd => {
+  const registre = join(mkdtempSync(join(tmpdir(), 'ovrsee-registre-')), 'projects.json')
+  spawnSync(process.execPath, [fileURLToPath(new URL('./ovrsee-capture-plan.js', import.meta.url))], {
+    input: JSON.stringify({ tool_name: 'ExitPlanMode', tool_input: { plan: '# Un plan\n' }, cwd }),
+    env: { ...process.env, OVRSEE_REGISTRY: registre },
+    encoding: 'utf8',
+  })
+}
+
+const depotJetable = () => {
+  const root = mkdtempSync(join(tmpdir(), 'ovrsee-capture-plan-'))
+  execFileSync('git', ['init', '-q'], { cwd: root })
+  return root
+}
+
+test('le hook n’équipe pas un projet sans dossier ovrsee/', () => {
+  const root = depotJetable()
+  lancerHook(root)
+  assert.equal(existsSync(join(root, 'ovrsee')), false)
+})
+
+test('le hook capture le plan dans un projet équipé', () => {
+  const root = depotJetable()
+  mkdirSync(join(root, 'ovrsee'))
+  lancerHook(root)
+  assert.equal(readdirSync(join(root, 'ovrsee', 'plans')).length, 1)
 })

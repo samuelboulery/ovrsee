@@ -21,7 +21,7 @@
  *          plan en tickets dans le même tour, sans le bloquer.
  */
 
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -202,6 +202,7 @@ function main() {
   if (!root) return // Hors dépôt git : rien à capturer, sortie silencieuse.
 
   const ovrseeDir = join(root, 'ovrsee')
+  if (!existsSync(ovrseeDir)) return // Projet non équipé : un plan ne doit pas l'équiper en douce.
   const session = sessionId(payload)
 
   // Portée de session : on solde son propre plan et ce que plus personne ne

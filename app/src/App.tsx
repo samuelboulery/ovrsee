@@ -40,7 +40,7 @@ import type { TerminalActions } from './Terminal'
 import type { Layout } from './terminalLayout'
 
 /**
- * Le panneau terminal en morceau séparé — T-0133.
+ * Le panneau terminal en morceau séparé.
  *
  * xterm et sa feuille de style pèsent 488 ko, le tiers du bundle, pour une
  * fonction que beaucoup de sessions n'ouvrent jamais. Le `lazy()` seul ne
@@ -64,7 +64,7 @@ export function App() {
   const [current, setCurrent] = useState<string | null>(null)
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [settings, setSettings] = useState<SettingsType | null>(null)
-  // Deux gravités, deux états (T-0287) : `error` empêche de lire et prend
+  // Deux gravités, deux états : `error` empêche de lire et prend
   // l'écran, `avis` se dit dans un bandeau et laisse l'onglet utilisable.
   const [error, setError] = useState<string | null>(null)
   const [avis, setAvis] = useState<string | null>(null)
@@ -73,7 +73,7 @@ export function App() {
    *
    * Ici et pas dans `Terminal.tsx` : le sélecteur de projet vit dans la barre
    * de titre, hors du panneau. Vide quand le panneau est replié — il est alors
-   * démonté, plus aucun pty n'est écouté (T-0217).
+   * démonté, plus aucun pty n'est écouté.
    */
   const [sessions, setSessions] = useState<MenuBarSession[]>([])
 
@@ -81,7 +81,7 @@ export function App() {
   // menu natif l'ouvre aussi, et son gestionnaire vit dans ce composant.
   const [preferencesOuvertes, setPreferencesOuvertes] = useState(false)
 
-  /** Palette de commandes ⌘K (T-0048) — voir `CommandPalette.tsx`. */
+  /** Palette de commandes ⌘K — voir `CommandPalette.tsx`. */
   const [paletteOuverte, setPaletteOuverte] = useState(false)
 
   // La carte Déploiements de l'Aperçu ouvre directement sur la section Projet,
@@ -127,7 +127,7 @@ export function App() {
   // « Lancer le serveur » (Navigateur) demandé panneau replié : le shell `dev`
   // s'ouvre une fois le panneau monté — il est en `lazy()`, d'où l'attente.
   const devEnAttente = useRef(false)
-  // Pied de page réel de `StatusBar` (T-0111) : sous le terminal, pas coincée
+  // Pied de page réel de `StatusBar` : sous le terminal, pas coincée
   // entre le contenu de l'onglet et lui — voir StatusBarSlotContext.
   const [statusBarSlot, setStatusBarSlot] = useState<HTMLDivElement | null>(null)
   const [terminalHeight, setTerminalHeight] = useState(244)
@@ -261,7 +261,7 @@ export function App() {
   }, [current])
 
   /**
-   * L'accent du projet ouvert (T-0215, issue #48).
+   * L'accent du projet ouvert.
    *
    * `--color-accent` est le seul jeton de marque de l'interface : poser
    * l'identifiant de teinte sur `<html>` fait suivre la rampe entière et les 75
@@ -272,7 +272,7 @@ export function App() {
    * un projet sans accent affiche le `:root` d'origine, pas une copie.
    */
   /**
-   * Le thème (T-0228, issue #64).
+   * Le thème.
    *
    * Même motif que l'accent juste en dessous : un attribut sur `<html>`, une
    * passe de style, aucun rechargement. La valeur rendue ne sert qu'au canvas
@@ -362,8 +362,8 @@ export function App() {
 
   const reload = () => {
     if (!current) return
-    // Le graphe ne vient plus du snapshot (T-0134) et l'onglet Données le garde
-    // entre deux ouvertures (T-0208) : un rechargement explicite doit le jeter,
+    // Le graphe ne vient plus du snapshot et l'onglet Données le garde
+    // entre deux ouvertures : un rechargement explicite doit le jeter,
     // sinon un graphe régénéré par un commit resterait affiché périmé. Le
     // compteur fait relire l'onglet déjà monté ; l'oubli fait relire le suivant.
     oublierGraphe(current)
@@ -463,7 +463,7 @@ export function App() {
   // ⌘, hors Electron : dans un navigateur il n'y a pas de menu natif pour
   // porter le raccourci, et c'est le geste qu'on essaie en premier.
   //
-  // ⌘K (T-0048) n'a jamais eu de porteur, ni menu natif ni navigateur : la
+  // ⌘K n'a jamais eu de porteur, ni menu natif ni navigateur : la
   // palette est neuve, ce raccourci global est sa seule entrée au clavier.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -629,7 +629,7 @@ export function App() {
       <div style={s('flex: 1; display: flex; flex-direction: column; min-height: 0;')}>
 
         <div style={s('flex: 1; display: flex; min-height: 0;')}>
-          {/* Le rail de navigation (T-0047) vit dans la barre latérale : repliée,
+          {/* Le rail de navigation vit dans la barre latérale : repliée,
               elle passe en icône-seule plutôt que de disparaître — c'est ce qui
               garde les 7 vues à un clic sans réserver la largeur d'une barre
               ouverte. Le redimensionnement (Divider) ne vaut que déployée : une
@@ -844,7 +844,7 @@ export function App() {
               </div>
             )}
 
-            {/* Cible du portail de `StatusBar` (T-0111) : toujours après le
+            {/* Cible du portail de `StatusBar` : toujours après le
                 terminal, quel que soit l'onglet actif ou l'état du panneau. */}
             <div ref={setStatusBarSlot} style={s('flex: none;')} />
           </div>

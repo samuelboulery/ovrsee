@@ -30,7 +30,7 @@ export interface AttentionEvent {
    */
   detail: string | null
   /**
-   * Durée du tour en millisecondes, jointe par le hook à un `stop` (T-0306) —
+   * Durée du tour en millisecondes, jointe par le hook à un `stop` —
    * c'est elle que le seuil des réglages compare. Null partout ailleurs, et sur
    * la forme héritée en texte brut.
    */

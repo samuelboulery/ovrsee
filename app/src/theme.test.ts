@@ -19,7 +19,7 @@ test('la palette sombre garde les valeurs de la maquette', () => {
 })
 
 /**
- * La résolution du réglage (T-0228). L'attribut `data-theme` porte toujours la
+ * La résolution du réglage. L'attribut `data-theme` porte toujours la
  * valeur résolue, jamais « système » : une seule règle CSS suffit alors. Ce qui
  * part à Electron, à l'inverse, est le réglage — voir `themeSourcePour`.
  */
@@ -41,7 +41,7 @@ test('resolveTheme : une valeur inconnue ou absente retombe sur le système', ()
 })
 
 /**
- * Ce qui part au processus principal (T-0242).
+ * Ce qui part au processus principal.
  *
  * `app:theme` en fait un `nativeTheme.themeSource`, et un `themeSource` forcé
  * surcharge `prefers-color-scheme` DANS LE RENDU. Envoyer le thème résolu de
@@ -61,7 +61,7 @@ test('themeSourcePour : un choix explicite part tel quel', () => {
 })
 
 /**
- * La bascule à chaud du terminal (T-0229) — le critère qui fait ou défait
+ * La bascule à chaud du terminal — le critère qui fait ou défait
  * l'issue #64.
  *
  * Le thème xterm n'était lu qu'à `new XTerm({…})` et jamais réappliqué. Le

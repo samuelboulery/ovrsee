@@ -202,7 +202,7 @@
   --shadow-lightbox: 0 24px 60px rgba(0, 0, 0, 0.6); /* lightbox */
 }
 
-/* Accents par projet (T-0215, issue #48) — la palette fermée.
+/* Accents par projet — la palette fermée.
    `--color-accent` est le seul jeton de marque de l'interface : le surcharger
    sur <html> repeint les 75 usages d'`app/src` d'un coup, sans rechargement.
 

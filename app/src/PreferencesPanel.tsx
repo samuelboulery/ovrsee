@@ -152,7 +152,7 @@ export function SectionGeneral({
   return (
     <>
       <SectionTitle>{t('pref.general')}</SectionTitle>
-      {/* Les trois crans sont revenus (T-0228, issue #64) : ils avaient été
+      {/* Les trois crans sont revenus : ils avaient été
           retirés en T-0200 faute d'un thème clair derrière, et il y en a un
           depuis T-0227. « Système » suit le poste sans rechargement. */}
       <Row label={t('pref.theme')} hint={t('pref.theme_note')}>
@@ -681,7 +681,7 @@ export function PreferencesModal({
               style={s(
                 'display: flex; align-items: center; width: 100%; height: 31px; text-align: left; padding: 0 10px; margin-top: 2px; border: 0; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-body); font-size: 13px;' +
                   // `--color-surface-active`, pas `--color-neutral-900` : ce
-                  // dernier s'inverse en clair (T-0045) et devient la teinte
+                  // dernier s'inverse en clair et devient la teinte
                   // la plus claire de la rampe — une surface « sélectionnée »
                   // presque invisible sur le fond clair de ce panneau.
                   (section === item.id

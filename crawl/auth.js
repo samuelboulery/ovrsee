@@ -6,7 +6,7 @@
  *
  * Ouvre un navigateur VISIBLE sur l'application, laisse l'utilisateur se
  * connecter à la main, puis enregistre l'état de session (cookies et
- * localStorage) hors du dépôt, dans `~/.claude/ovrsee/auth/` (T-0275).
+ * localStorage) hors du dépôt, dans `~/.claude/ovrsee/auth/`.
  *
  * Aucun identifiant ne transite par ce script et aucun n'est stocké en clair :
  * seul le jeton de session résultant est écrit, lisible par son seul
@@ -48,7 +48,7 @@ async function main() {
   await assurerConfiance(root, dev)
 
   // Avant `dev` : un Chrome absent ne doit pas laisser derrière lui un
-  // serveur lancé pour rien (T-0283).
+  // serveur lancé pour rien.
   const browser = await lancerChrome({ headless: false })
 
   // Même invocation que le crawl (`crawl/index.js`), et pour les mêmes deux

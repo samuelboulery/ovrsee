@@ -116,7 +116,7 @@ export function sameOrigin(href, baseUrl) {
  *
  * `baseUrl` vient d'`ovrsee.config.json`, versionné : sans cette borne, un
  * dépôt envoyait le crawl — et le Chrome du poste — sur le réseau local ou
- * sur Internet (T-0275). Le crawl cartographie l'application qu'on développe,
+ * sur Internet. Le crawl cartographie l'application qu'on développe,
  * et elle tourne ici.
  *
  * @param {unknown} url

@@ -85,7 +85,7 @@ function commandFor(scriptName) {
  * `commandFor` écrit `process.execPath` en dur dans `post-commit` et dans
  * `~/.claude/settings.json`. Lancé depuis le DMG, ce chemin meurt au démontage
  * — et une autre image montée sous le même nom serait exécutée à sa place à
- * chaque commit et chaque session (T-0275).
+ * chaque commit et chaque session.
  */
 export const emplacementEphemere = chemin =>
   chemin.includes('/AppTranslocation/') ||
@@ -183,7 +183,7 @@ const SIGNAL_EVENTS = ['Stop', 'Notification', 'UserPromptSubmit', 'SessionStart
  * Les événements du signal qui ne servent que dans le terminal de l'app.
  *
  * `busy` nomme un onglet, `reset` en efface le nom : hors de l'app, il n'y a
- * pas d'onglet, et lancer node deux fois par tour pour rien coûte (T-0306).
+ * pas d'onglet, et lancer node deux fois par tour pour rien coûte.
  * La garde est dans la commande, donc dans le shell, avant tout démarrage de
  * node. `[ -z … ] ||` et non `[ -n … ] &&` : la seconde forme rend 1 quand la
  * variable manque, et Claude Code afficherait une erreur de hook à chaque tour.

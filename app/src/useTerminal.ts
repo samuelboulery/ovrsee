@@ -195,7 +195,7 @@ export function useTerminals(
   }, [projectPath])
 
   /**
-   * La bascule de thème, à chaud (T-0229, issue #64).
+   * La bascule de thème, à chaud.
    *
    * Tous les xterm vivants, y compris ceux des projets quittés qui tournent
    * hors écran. Le pty n'est pas touché : il vit dans le processus principal
@@ -260,7 +260,7 @@ export function useTerminals(
 
       // Le collage natif (Cmd+V, menu) encadre sans filtrer : un `\x1b[201~`
       // glissé dans le presse-papier par une page fermait le collage, et la
-      // suite partait comme des touches (T-0273). Capturé avant xterm, nettoyé,
+      // suite partait comme des touches. Capturé avant xterm, nettoyé,
       // puis rendu à `paste()`, qui garde l'encadrement.
       host.addEventListener(
         'paste',

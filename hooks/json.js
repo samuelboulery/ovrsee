@@ -68,7 +68,7 @@ export function fichierDuDepot(base, file) {
 /**
  * `readJson`, mais jamais à travers un lien qui sort de `base` — la racine du
  * dépôt observé. `ovrsee/board.json` lié vers un fichier du poste en rendait
- * le contenu à l'interface et au MCP (T-0274).
+ * le contenu à l'interface et au MCP.
  *
  * @param {string} base
  * @param {string} file chemin absolu sous `base`

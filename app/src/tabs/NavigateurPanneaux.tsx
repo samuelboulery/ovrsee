@@ -2,7 +2,7 @@
  * Les blocs qui bordent la vue de l'onglet Navigateur : carte de l'élément
  * sélectionné, boutons de navigation, écran « hors application ».
  *
- * Sortis de `Navigateur.tsx` (T-0206) : ils prennent tout en props.
+ * Sortis de `Navigateur.tsx` : ils prennent tout en props.
  */
 
 import { PaperPlaneRight, X } from '@phosphor-icons/react'
@@ -15,7 +15,7 @@ import { type Picked } from './navigateur-webview'
  * Ce qu'on a voulu dire de l'élément cliqué — une carte qui flotte au-dessus
  * de l'aperçu, en haut à droite.
  *
- * Elle remplace la colonne de droite (T-0214) : 340 px redimensionnables qui
+ * Elle remplace la colonne de droite : 340 px redimensionnables qui
  * poussaient l'aperçu et occupaient la moitié de l'écran pour trois champs de
  * texte. Ce qu'on regarde, c'est le site — pas la fiche de l'élément.
  *

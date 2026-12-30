@@ -1,7 +1,7 @@
 /**
  * L'URL comme état : quel onglet, quel projet, quel ticket, quelle route.
  *
- * Sorti d'`App.tsx` (T-0206) : ce sont des fonctions pures d'une chaîne, sans
+ * Sorti d'`App.tsx` : ce sont des fonctions pures d'une chaîne, sans
  * rapport avec l'état de la fenêtre.
  */
 

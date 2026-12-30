@@ -1,5 +1,5 @@
 /**
- * Les notifications natives, pour les trois sources (T-0306).
+ * Les notifications natives, pour les trois sources.
  *
  *   terminal de l'app ── OSC ──▶ rendu ── notif:show ──▶ ┐
  *   autre terminal ── hook ──▶ ~/.claude/ovrsee/inbox ──▶ ├─▶ [ ce fichier ] ─▶ Notification
@@ -100,7 +100,7 @@ const vivantes = new Map()
 /** Fenêtre de débit de l'inbox : `[début en ms, fichiers traités]`. */
 let debit = [0, 0]
 
-/** Ce qui a notifié sans être vu depuis — le badge (T-0306). */
+/** Ce qui a notifié sans être vu depuis — le badge. */
 const nonVues = new Set()
 
 /** Les sessions de l'app qui attendent une réponse, d'après le dernier rapport du rendu. */

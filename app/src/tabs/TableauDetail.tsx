@@ -118,7 +118,7 @@ export function Detail({
   const zoneCorps = useRef<HTMLTextAreaElement>(null)
 
   /**
-   * Colle une image dans le corps (T-0219).
+   * Colle une image dans le corps.
    *
    * Le corps est sauvé dans la foulée plutôt qu'au `blur` : l'image est déjà
    * sur le disque, et un `![](…)` que l'utilisateur perdrait en fermant le

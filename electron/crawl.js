@@ -51,7 +51,7 @@ const CRAWLER = join(HERE, '..', 'crawl', 'index.js')
  * Une commande qui n'est pas `commandeAffichable` rend `null` — rien à
  * approuver, et le crawler la refuse de son côté. La modale native tronque un
  * saut de ligne, rend un U+202E à l'envers, et n'affiche pas un caractère de
- * largeur nulle ; ce qu'elle montre doit être ce qui part au shell (T-0273).
+ * largeur nulle ; ce qu'elle montre doit être ce qui part au shell.
  *
  * @param {string} projectPath
  * @returns {string|null}

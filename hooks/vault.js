@@ -42,7 +42,7 @@ export const MAX_FILES = 4000
 
 /**
  * Entrées lues au plus, notes ou non : `MAX_FILES` ne compte que les `.md`, et
- * un coffre posé sur `~` en a peu pour des millions d'autres fichiers (T-0275).
+ * un coffre posé sur `~` en a peu pour des millions d'autres fichiers.
  */
 export const MAX_ENTREES = 10 * MAX_FILES
 
@@ -180,7 +180,7 @@ export function frontmatterOf(src) {
  *
  * Aucune classe n'admet `[` : sans quoi chaque `[[`, `[[a#` ou `[[a|` d'une
  * suite relançait un balayage jusqu'au bout du texte — quadratique, 16 s pour
- * 200 ko (T-0274). Un lien ne contient pas de crochet ouvrant.
+ * 200 ko. Un lien ne contient pas de crochet ouvrant.
  */
 const WIKILINK = /\[\[([^\][|#^]+)(?:[#^][^\][|]*)?(?:\|[^\][]*)?\]\]/g
 

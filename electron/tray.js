@@ -137,7 +137,7 @@ function popoverWindow(origin, preload) {
     // Activer l'application, c'est basculer sur son espace. Sans `panel`, un
     // clic sur l'icône depuis une app en plein écran quitte cette app.
     type: 'panel',
-    // Le fond d'avant le premier paint, accordé au thème (T-0231) : le popover
+    // Le fond d'avant le premier paint, accordé au thème : le popover
     // est une seconde racine de rendu, il ne partage rien avec la fenêtre.
     // `nativeTheme` porte déjà le réglage — `app:theme` l'y a posé.
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#08090a' : '#eceef1',
@@ -164,7 +164,7 @@ function popoverWindow(origin, preload) {
 
   // Même garde que la fenêtre principale : aucune navigation, pas même vers
   // notre propre origine — `ovrsee://app/api/media?file=…` y promouvrait un
-  // fichier du dépôt observé en page (T-0273).
+  // fichier du dépôt observé en page.
   popover.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   popover.webContents.on('will-navigate', event => event.preventDefault())
 
@@ -246,7 +246,7 @@ function publier() {
   // prochain `stop` — c'est-à-dire jusqu'à ce qu'elle reprenne la main.
   //
   // Dock caché, le Dock ne peut plus porter le badge : le titre en reprend le
-  // nombre (T-0306).
+  // nombre.
   const attend = etat.sessions.some(s => s?.attention?.kind === 'question')
   const dockCache = app.dock ? !app.dock.isVisible() : false
   if (tray) tray.setTitle(dockCache && compte > 0 ? ` ${compte}` : attend ? ' ●' : '')
@@ -308,7 +308,7 @@ export function destroyPopover() {
  * Et la session doit **attendre encore** une réponse — la même, quand
  * l'appelant sait laquelle. Une notification reste au Centre de
  * notifications : cliquée en retard, son `Entrée` tomberait dans l'invite
- * suivante, ou validerait un prompt à moitié tapé (T-0306).
+ * suivante, ou validerait un prompt à moitié tapé.
  *
  * @param {string} ptyId
  * @param {'allow'|'deny'} decision
@@ -344,7 +344,7 @@ export function answer(ptyId, decision, detailAttendu) {
  * Ramène la fenêtre principale sur une session, et referme le popover.
  *
  * Le ciblage lui-même appartient au rendu — il connaît les onglets et le
- * projet affiché. Même chemin que le clic sur une notification (T-0119).
+ * projet affiché. Même chemin que le clic sur une notification.
  *
  * @param {string} sessionKey
  */

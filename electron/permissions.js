@@ -4,7 +4,7 @@
  * Sans gestionnaire, Electron **accorde** toute permission demandée : la page
  * observée, chargée dans le webview de l'onglet Navigateur, pouvait lire le
  * presse-papier, ouvrir la caméra ou poser des notifications sans qu'aucune
- * question ne paraisse (T-0273). Cette page est du code qu'on n'a pas écrit.
+ * question ne paraisse. Cette page est du code qu'on n'a pas écrit.
  *
  * Deux sessions, deux règles :
  * - `persist:navigateur`, celle du webview : tout est refusé ;

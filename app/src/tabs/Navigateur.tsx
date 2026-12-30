@@ -273,7 +273,7 @@ export function Navigateur({
    * console, son HTML. Si l'utilisateur a quitté `claude`, le pty de la
    * session est revenu au shell, et un Entrée envoyé d'office y exécutait ce
    * texte : une apostrophe de la page suffisait à en faire une commande
-   * (T-0273). L'Entrée reste à l'humain, qui voit d'abord où il tape.
+   *. L'Entrée reste à l'humain, qui voit d'abord où il tape.
    */
   const send = async (label: string, text: string) => {
     if (pasteToClaude(text)) return say(t('navigateur.sent_to_claude', { label }))

@@ -1,7 +1,7 @@
 /**
  * La passerelle pty et ce qui s'y colle — sans xterm.
  *
- * Extrait de `useTerminal.ts` (T-0133) : ce fichier-là importe xterm et sa
+ * Extrait de `useTerminal.ts` : ce fichier-là importe xterm et sa
  * feuille de style, 488 ko, et trois composants du bundle principal
  * (`CommandPalette`, `EquipmentPanel`, `Navigateur`) n'en voulaient que
  * `pasteToClaude`. Les y laisser importer annulait le chargement paresseux du
@@ -107,7 +107,7 @@ declare global {
         onReveal: (handler: (sessionKey: string) => void) => () => void
         /** Rouvre la fenêtre — recréée si l'app était en barre de menus seule. */
         ouvrir?: () => Promise<void>
-        /** Le seul vrai « Quitter » quand la barre de menus est permanente (T-0305). */
+        /** Le seul vrai « Quitter » quand la barre de menus est permanente. */
         quitter?: () => Promise<void>
       }
       /**
@@ -211,7 +211,7 @@ export function pasteToClaude(text: string): boolean {
  *
  * Réservé au texte que l'utilisateur a écrit lui-même — ses commandes
  * enregistrées. Jamais à ce qui vient de la page observée : si le pty est
- * revenu au shell, l'Entrée l'exécuterait (T-0273).
+ * revenu au shell, l'Entrée l'exécuterait.
  */
 export function submitTo(ptyId: string | null, text: string): boolean {
   return injectTo(ptyId, `${encadrer(text)}\r`)

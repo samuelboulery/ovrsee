@@ -192,7 +192,7 @@ const DERNIERS_OCTETS = 2000
  *
  * Coupée d'abord, une affectation perdait son nom — `…KEY=` hors de la
  * fenêtre — et sa valeur restait, nue, qu'aucune règle ne reconnaissait
- * (T-0275). On garde quatre fois la fenêtre, on filtre, puis on coupe : ce
+ *. On garde quatre fois la fenêtre, on filtre, puis on coupe : ce
  * qu'une coupure de tête abîme n'atteint jamais la fin conservée.
  *
  * @param {number} [taille]
@@ -303,7 +303,7 @@ const pathOf = url => {
  *
  * Pas de `RegExp` : le motif vient d'`ovrsee.config.json`, versionné, et le
  * chemin d'un lien de la page observée. `(` faisait lever, et `*a*a*…b` sur un
- * long chemin ne finissait pas (T-0274). Ici, au pire chemin × motif.
+ * long chemin ne finissait pas. Ici, au pire chemin × motif.
  */
 export const isIgnored = (path, patterns) => patterns.some(pattern => globCorrespond(String(pattern), path))
 
@@ -333,7 +333,7 @@ function globCorrespond(motif, texte) {
 }
 
 /**
- * Ce qui résume une page, du plus délibéré au plus brut (T-0294) : la
+ * Ce qui résume une page, du plus délibéré au plus brut : la
  * description qu'elle déclare, son titre et son premier paragraphe, son
  * contenu principal, et seulement en dernier recours tout `body` — qui
  * emportait la barre latérale et les raccourcis (« Rechercher… ⌘K VUES 7 »).
@@ -392,7 +392,7 @@ async function visitAll(page, config) {
     }
 
     // Le serveur local peut rediriger ailleurs : la page d'un autre hôte
-    // n'entre pas dans la carte (T-0275). La requête, elle, est partie — la
+    // n'entre pas dans la carte. La requête, elle, est partie — la
     // bloquer demanderait d'intercepter chaque navigation (`page.route`).
     if (!sameOrigin(page.url(), config.baseUrl)) {
       log(`${requested} → redirige hors de baseUrl, ignorée`)
@@ -450,7 +450,7 @@ const DAY = 24 * 60 * 60 * 1000
  * Décidé avant l'accumulation, parce qu'une politique de rétention choisie
  * après coup ne peut plus rendre ce qu'elle a laissé grossir.
  *
- * L'étage journalier est arrivé après coup, lui (T-0136) : « tout garder sur
+ * L'étage journalier est arrivé après coup, lui : « tout garder sur
  * trente jours » n'avait pas prévu qu'un crawl tourne à chaque commit. Sur ce
  * dépôt, 879 captures pour huit pages en treize jours — douze photographies du
  * même écran par jour, dont onze ne montrent rien que la douzième ne montre.
@@ -559,7 +559,7 @@ async function run() {
   await assurerConfiance(root, config.dev)
 
   // Le serveur que nous avons lancé la dernière fois tourne encore ? On le
-  // photographie sans rien relancer (T-0281). La référence vient de
+  // photographie sans rien relancer. La référence vient de
   // `trust.json`, jamais du dépôt.
   const reutilise = memeServeur(serveurConnu(root), config.baseUrl, await titreServi(config.baseUrl))
 
@@ -569,7 +569,7 @@ async function run() {
   const session = sessionARejouer(config)
 
   // Le navigateur avant le serveur : sans Chrome, inutile de démarrer le
-  // projet observé pour l'arrêter aussitôt (T-0283).
+  // projet observé pour l'arrêter aussitôt.
   const browser = await lancerChrome({ headless: true })
   let app = null
   try {

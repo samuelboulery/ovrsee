@@ -205,7 +205,7 @@ test('le crawler refuse une commande dev illisible, même déjà approuvée (T-0
   await assert.rejects(() => assurerConfiance(root, dev), /ASCII/)
 })
 
-// --- le serveur qu'on a lancé, retenu hors du dépôt (T-0281) ----------------
+// --- le serveur qu'on a lancé, retenu hors du dépôt ----------------
 
 test('le serveur lancé par le crawler se retient auprès de l’accord, hors du dépôt', () => {
   magasinNeuf()

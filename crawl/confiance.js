@@ -50,7 +50,7 @@ export const DEV_DEFAUT = 'pnpm dev'
  * Une commande qu'on peut montrer telle qu'elle s'exécutera : ASCII imprimable,
  * 200 caractères au plus. Une liste noire laissait passer largeur nulle,
  * remplissages Unicode, ou 2 000 espaces poussant `; curl …|sh` hors de la
- * modale — ce qu'on approuve doit être ce qu'on lit (T-0273).
+ * modale — ce qu'on approuve doit être ce qu'on lit.
  *
  * @param {string} dev
  */
@@ -151,7 +151,7 @@ function ecrireConfiance(magasin) {
 
 /**
  * Retient ce qu'a servi le serveur que le crawler vient de lancer lui-même,
- * pour le reconnaître s'il tourne encore au prochain crawl (T-0281).
+ * pour le reconnaître s'il tourne encore au prochain crawl.
  *
  * Ici et pas dans `pages.json` : le dépôt observé n'a pas à dire lui-même à
  * quoi ressemble son serveur, sans quoi il désignerait n'importe quel service

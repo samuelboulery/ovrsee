@@ -156,7 +156,7 @@ export function decideInjection(text: string): { mode: 'command' | 'context'; te
  */
 /**
  * Les commandes livrées avec l'ovrsee — extraites de `buildActions()` pour que
- * la palette ⌘K (T-0048) les propose sans les mêler aux actions personnalisées.
+ * la palette ⌘K les propose sans les mêler aux actions personnalisées.
  *
  * Le crawl n'en fait plus partie. Il y était en `!<pm> ovrsee:crawl`, **sans
  * chemin de projet**, injecté dans une session dont le dossier courant est le
@@ -187,7 +187,7 @@ export function buildActions(
 
   // Les actions du projet ouvert d'abord : ce sont les plus proches du travail
   // en cours. Elles vivent dans `~/.claude/ovrsee/settings.json` indexées par
-  // chemin, jamais dans le dépôt observé (T-0216).
+  // chemin, jamais dans le dépôt observé.
   const duProjet = snapshot ? (settings.projectActions?.[snapshot.root] ?? []) : []
 
   return [

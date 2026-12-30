@@ -357,7 +357,7 @@ test('le coffre du registre est rendu avec le graphe', () => {
   assert.equal(graphe(dir).vault, 'mon-coffre')
 })
 
-// --- des captures plus anciennes que le code (T-0284) ----------------------
+// --- des captures plus anciennes que le code ----------------------
 
 const gitIn = (dir, ...args) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], {

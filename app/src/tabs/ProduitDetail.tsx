@@ -2,7 +2,7 @@
  * Le rail de détail de l'onglet Produit : une page, ses plans, ses captures, et
  * la comparaison de deux dates.
  *
- * Sorti de `Produit.tsx` (T-0206) — le canevas du graphe et le panneau de
+ * Sorti de `Produit.tsx` — le canevas du graphe et le panneau de
  * détail ne partagent aucun état, seulement la page sélectionnée.
  */
 

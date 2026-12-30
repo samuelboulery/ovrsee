@@ -647,7 +647,7 @@ test('buildActions rejette les actions personnalisées avec sauts de ligne', () 
   assert.match(errors[0].error, /saut de ligne|line break/)
 })
 
-// --- buildActions : les actions attachées à un projet (T-0216, issue #79) ---
+// --- buildActions : les actions attachées à un projet ---
 
 /** Un profil minimal — seules les actions changent d'un test à l'autre. */
 const reglages = (patch: Partial<SettingsType> = {}): SettingsType =>

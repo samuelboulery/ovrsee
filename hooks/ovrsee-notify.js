@@ -18,7 +18,7 @@
  * `terminalSequence` est le seul transport possible : un hook n'a pas de
  * terminal de contrôle, `/dev/tty` y répond `ENXIO`.
  *
- * **Trois voies, choisies ici** (T-0306) — la séquence ne sert que dans le
+ * **Trois voies, choisies ici** — la séquence ne sert que dans le
  * terminal de l'app, et une session lancée dans iTerm doit notifier aussi :
  *
  * | Session                          | Voie                                    |
@@ -134,7 +134,7 @@ export function detailPour(payload) {
  *
  * La charge est soit du texte brut (la demande d'un `busy`, forme historique),
  * soit un objet `{ texte, duree }` sérialisé en JSON — le contenu riche d'une
- * notification (T-0306). `app/src/attention.ts` lit les deux.
+ * notification. `app/src/attention.ts` lit les deux.
  *
  * @param {'stop'|'question'|'busy'|'reset'} genre
  * @param {string|{texte: string|null, duree: number|null}|null} [charge]
@@ -215,7 +215,7 @@ export function projetEquipe(cwd) {
 }
 
 /* ————————————————————————————————————————————————————————————————
- * Contenu riche : dernière phrase et durée du tour (T-0306)
+ * Contenu riche : dernière phrase et durée du tour
  * ———————————————————————————————————————————————————————————————— */
 
 /**

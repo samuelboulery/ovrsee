@@ -59,7 +59,7 @@ export function redige(texte) {
     // Un bloc sans fin court jusqu'au bout du texte : sans l'alternative `$`,
     // chaque début non fermé reparcourait tout le reste (quadratique).
     .replace(/-----BEGIN PGP PRIVATE KEY BLOCK-----[\s\S]*?(?:-----END PGP PRIVATE KEY BLOCK-----|$)/g, '***')
-    // Formes ajoutées par l'audit 1.3 (T-0275) : un jeton sans nom de variable,
+    // Formes ajoutées par l'audit 1.3 : un jeton sans nom de variable,
     // passé en argument ou en en-tête, que les règles d'affectation ne voient pas.
     .replace(/\b(Bearer\s+)[A-Za-z0-9._~+/=-]{8,}/gi, '$1***')
     .replace(/\b((?:Set-)?Cookie:\s*)[^\r\n]+/gi, '$1***')

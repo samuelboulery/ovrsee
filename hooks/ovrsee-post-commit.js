@@ -99,7 +99,7 @@ export const crawlUtile = sources => Array.isArray(sources) && sources.length > 
  * dise : un commit peut réaliser le plan du ticket qu'il cite **et** celui sous
  * lequel il a été écrit. S'arrêter au premier étage laissait le second sans
  * aucun commit — donc inclosable, `closeOpenPlans` datant la clôture d'après le
- * dernier commit. Un plan restait ouvert pour toujours, en silence (T-0223).
+ * dernier commit. Un plan restait ouvert pour toujours, en silence.
  *
  * L'union ne vaut que pour la trace. Le pouvoir de solder un ticket, lui, ne se
  * partage pas — voir l'appel à `avancerTicketsDuPlan` plus bas.

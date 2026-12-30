@@ -94,13 +94,13 @@ contextBridge.exposeInMainWorld('ovrsee', {
 
     /**
      * Accorde la chrome native au thème de l'interface — menus, dialogues,
-     * ascenseurs de l'OS, DevTools (T-0231).
+     * ascenseurs de l'OS, DevTools.
      *
      * @param {'dark'|'light'|'system'} mode le RÉGLAGE, pas le thème résolu.
      *   Le principal en fait un `nativeTheme.themeSource`, et il est l'autorité
      *   sur « système » : lui envoyer la valeur résolue figeait
      *   `prefers-color-scheme` dans tous les rendus, et basculer l'apparence du
-     *   poste ne faisait plus rien tant que l'application tournait (T-0242).
+     *   poste ne faisait plus rien tant que l'application tournait.
      */
     setTheme: mode => ipcRenderer.invoke('app:theme', mode),
   },
@@ -253,7 +253,7 @@ contextBridge.exposeInMainWorld('ovrsee', {
   },
 
   /**
-   * Notification d'une session du terminal de l'app (T-0306).
+   * Notification d'une session du terminal de l'app.
    *
    * Le rendu ne transmet que ce qu'il a lu dans le flux du pty ; le principal
    * valide chaque champ, n'accepte que de la fenêtre principale, et décide

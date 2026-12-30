@@ -189,7 +189,7 @@ function commits(root, limit = 300) {
 }
 
 /**
- * Les captures datent-elles d'avant le code ? (T-0284)
+ * Les captures datent-elles d'avant le code ?
  *
  * Vrai quand du code — hors `ovrsee/` et `graphify-out/`, comme pour décider
  * d'un crawl au commit — a changé entre le dernier scan réussi et HEAD. Un
@@ -319,7 +319,7 @@ export function readGraph(root, config) {
   const graphifyGraph = lireDuDepot(root, join('graphify-out', 'graph.json'), readJson)
   const graphifyDate = graphifyGraph ? fileDate(graphifyPath) : null
 
-  // Le coffre vient du registre du poste, jamais du dépôt (T-0275). Une valeur
+  // Le coffre vient du registre du poste, jamais du dépôt. Une valeur
   // trouvée dans `ovrsee.config.json` est seulement rendue, pour que l'onglet
   // dise pourquoi elle ne sert plus.
   const vault = readRegistry().find(p => p.path === root)?.obsidianVault ?? null
@@ -393,7 +393,7 @@ function getVaultDate(vaultRoot) {
     if (!existsSync(vaultRoot) || !statSync(vaultRoot).isDirectory()) return null
 
     // Mêmes bornes que `readVault` : sans elles, un coffre posé sur `~`
-    // parcourait tout le dossier personnel, en synchrone (T-0275).
+    // parcourait tout le dossier personnel, en synchrone.
     let maxMtime = 0
     let restant = MAX_FILES
     let entrees = MAX_ENTREES

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
  * résolution du réglage.
  *
  * `_ds/ovrsee/styles.css` EST le thème sombre, et son bloc
- * `:root[data-theme='light']` est le clair (T-0227) : les quatre-vingt-dix
+ * `:root[data-theme='light']` est le clair : les quatre-vingt-dix
  * jetons vivent là-bas, pas ici. Ce module ne déclare que ce qu'une feuille de
  * style ne peut pas atteindre — la palette du canvas xterm, qui est un objet
  * JavaScript — et la fonction qui décide lequel des deux thèmes s'applique.
@@ -32,7 +32,7 @@ export type ThemeMode = 'light' | 'dark'
  */
 export const darkTheme = {
   // Fonds principaux (statusbar, panneaux terminal) — niveau "rails et
-  // panneaux" du système Ovrsee (T-0045).
+  // panneaux" du système Ovrsee.
   bgPrimary: '#0b0c0e',
   bgLightbox: '#08090a', // Fond lightbox
   xtermBg: '#0b0c0e',
@@ -113,7 +113,7 @@ const REQUETE_CLAIR = '(prefers-color-scheme: light)'
  * `themeSource` forcé surcharge `prefers-color-scheme` dans tous les rendus.
  * Envoyer la valeur résolue de « système » figeait donc la requête média sur ce
  * que le rendu venait d'y écrire : `watchSystemTheme` n'était plus jamais
- * réveillé, et basculer l'apparence du poste ne faisait plus rien (T-0242).
+ * réveillé, et basculer l'apparence du poste ne faisait plus rien.
  *
  * C'est le principal qui a le dernier mot sur « système » — lui seul voit le
  * poste sans passer par une requête média qu'il surcharge lui-même. Une valeur
@@ -190,7 +190,7 @@ export function useThemeMode(pref: string | undefined): ThemeMode {
  *
  * Il n'en reste qu'un : les dix `--theme-xterm-*` étaient injectés sans aucun
  * consommateur — le thème du terminal passe par l'objet rendu ci-dessous, pas
- * par le CSS — et `--theme-bg-primary` n'était cité nulle part (T-0230).
+ * par le CSS — et `--theme-bg-primary` n'était cité nulle part.
  * Appelé une seule fois dans `main.tsx`.
  */
 export function initializeTheme(): void {

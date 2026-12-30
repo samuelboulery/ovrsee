@@ -29,7 +29,7 @@ import { formatDate } from './i18n.js'
  * Le brief entre dans le contexte de Claude à chaque session : un titre de
  * ticket qui porte un saut de ligne y posait une consigne sur sa propre ligne,
  * et un caractère bidi, de contrôle, zéro-largeur ou « tag » (U+E0000) la
- * cachait à l'humain qui relit — le modèle, lui, les lit (T-0275).
+ * cachait à l'humain qui relit — le modèle, lui, les lit.
  */
 const INVISIBLES = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\p{Cn}\p{Variation_Selector}]+/gu
 const champ = (valeur, max = 200) => {

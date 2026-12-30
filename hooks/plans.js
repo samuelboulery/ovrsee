@@ -210,7 +210,7 @@ export function planFileName(title, date = new Date()) {
  * interruption ne laisse jamais un plan à moitié écrit.
  *
  * `mode` vaut pour le temporaire **dès sa création** : un `chmod` après coup
- * laissait un secret lisible par tous le temps du renommage (T-0275).
+ * laissait un secret lisible par tous le temps du renommage.
  *
  * @param {string} path
  * @param {string} content
@@ -319,7 +319,7 @@ export function touchProject(root, now = new Date()) {
 }
 
 /**
- * Pose la couleur d'accent d'un projet (T-0215, issue #48).
+ * Pose la couleur d'accent d'un projet.
  *
  * Dans le registre et pas dans `ovrsee.config.json` : une couleur est inerte —
  * elle ne pose pas le risque d'exécution qui a fait retirer `bootstrap` des
@@ -354,7 +354,7 @@ export function setProjectAccent(root, accent) {
 }
 
 /**
- * Pose le coffre Obsidian d'un projet, ou l'efface sur une chaîne vide (T-0275).
+ * Pose le coffre Obsidian d'un projet, ou l'efface sur une chaîne vide.
  *
  * Dans le registre, comme l'accent, et plus dans `ovrsee.config.json` : le
  * fichier est versionné, et `obsidianVault: "~"` faisait lire à un dépôt cloné
@@ -422,7 +422,7 @@ export function setProjectVault(root, vault) {
  * **Un plan ouvert sans commit se dit.** Il ne peut pas être clos — la date de
  * clôture se prend sur le dernier commit — et il partait en `continue`, sans un
  * mot : le plan restait ouvert pour toujours, en captant au passage les commits
- * de sa session. Il est désormais nommé, avec le geste qui le répare (T-0223).
+ * de sa session. Il est désormais nommé, avec le geste qui le répare.
  * Le filtre de portée passe **avant** ce signalement, sans quoi la capture d'un
  * plan crierait sur ceux des sessions voisines.
  *

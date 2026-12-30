@@ -3,7 +3,7 @@
  * normalisation d'une URL tapée, la sélection d'un élément dans l'invité, et la
  * géométrie du panneau devtools.
  *
- * Sorti de `Navigateur.tsx` (T-0206). Aucune de ces fonctions ne rend de JSX.
+ * Sorti de `Navigateur.tsx`. Aucune de ces fonctions ne rend de JSX.
  */
 
 import { type Snapshot } from '../data'

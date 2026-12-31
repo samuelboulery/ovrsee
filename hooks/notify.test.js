@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
 import {
@@ -22,7 +21,7 @@ import {
   voiePour,
 } from './ovrsee-notify.js'
 
-const RACINE = dirname(dirname(fileURLToPath(import.meta.url)))
+const tmp = () => mkdtempSync(join(tmpdir(), 'ovrsee-notify-'))
 
 test('notify : une fin de tour signale « stop »', () => {
   assert.equal(genrePour({ hook_event_name: 'Stop' }), 'stop')
@@ -78,8 +77,11 @@ test('notify : seul un projet équipé reçoit le signal', () => {
   // Les hooks sont enregistrés dans `~/.claude/settings.json`, donc ils
   // tournent partout : sans cette garde, l'ovrsee écrirait dans le terminal de
   // n'importe quel projet.
-  assert.equal(projetEquipe(RACINE), true, 'le dépôt ovrsee est équipé')
-  assert.equal(projetEquipe(join(RACINE, 'hooks')), true, 'un sous-dossier aussi')
+  const projet = tmp()
+  mkdirSync(join(projet, 'ovrsee'))
+  mkdirSync(join(projet, 'src'))
+  assert.equal(projetEquipe(projet), true, 'un dossier `ovrsee/` équipe le projet')
+  assert.equal(projetEquipe(join(projet, 'src')), true, 'un sous-dossier aussi')
   assert.equal(projetEquipe('/'), false, 'la racine du disque ne l’est pas')
 })
 
@@ -160,8 +162,6 @@ test('notify : reprendre une conversation ne réinitialise pas son onglet', () =
     assert.equal(genrePour({ hook_event_name: 'SessionStart', source }), null, String(source))
   }
 })
-
-const tmp = () => mkdtempSync(join(tmpdir(), 'ovrsee-notify-'))
 
 test('notify : la voie suit OVRSEE_TERMINAL, puis le pid de la barre de menus, puis osascript', () => {
   const dir = tmp()

@@ -93,7 +93,7 @@ export function Terminal({
    *
    * Il descend d'`App` plutôt que d'être lu ici : la chrome du panneau suit
    * les jetons CSS toute seule, mais le canvas xterm ne lit pas le CSS, et il
-   * lui faut un rendu pour être repeint (T-0229).
+   * lui faut un rendu pour être repeint.
    */
   themeMode: ThemeMode
   /**

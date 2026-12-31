@@ -1,5 +1,5 @@
 /**
- * Coller une image dans le corps d'un ticket (T-0219, issue #54).
+ * Coller une image dans le corps d'un ticket.
  *
  * L'image est ré-encodée **avant** l'envoi, et ce n'est pas une optimisation :
  * c'est ce qui rend le versionnement tenable. Une capture d'écran Retina pèse

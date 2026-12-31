@@ -7,7 +7,7 @@ import test from 'node:test'
 import { contraste } from './contraste.js'
 
 /**
- * Le thème clair (T-0227, issue #64).
+ * Le thème clair.
  *
  * Trois choses qu'aucun autre test ne dit.
  *

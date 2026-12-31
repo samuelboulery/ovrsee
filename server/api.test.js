@@ -928,7 +928,7 @@ test('un POST trop volumineux se solde, il ne reste pas pendu', async () => {
   assert.notEqual(await issue, 'pendue')
 })
 
-// --- clore un plan depuis l'interface (T-0288, T-0295) --------------------
+// --- clore un plan depuis l'interface --------------------
 
 const postClose = body =>
   resolve(url('/api/plans/close-active'), null, { method: 'POST', headers: { 'x-ovrsee': '1' }, body })

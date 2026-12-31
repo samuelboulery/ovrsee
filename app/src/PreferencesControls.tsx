@@ -222,7 +222,7 @@ export function ErrorBox({ children }: { children: ReactNode }) {
 
 /*
  * Les icônes — Phosphor (regular), importées depuis @phosphor-icons/react
- * (T-0046). Avant la refonte, trois glyphes étaient tracés à la main pour
+ *. Avant la refonte, trois glyphes étaient tracés à la main pour
  * éviter une quatrième dépendance de production ; la maquette en utilise
  * ~20 (rail de navigation compris), au-delà de quoi les dessiner à la main
  * coûte plus cher que le paquet.

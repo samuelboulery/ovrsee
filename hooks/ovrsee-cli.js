@@ -123,7 +123,7 @@ const commands = {
     // Un plan ouvert sans commit est un cul-de-sac : `closeOpenPlans` refuse de
     // dater sa clôture, et il reste ouvert pour toujours en captant les commits
     // de sa session. Le lister ici est ce qui aurait rendu la panne visible
-    // sans qu'on la cherche (T-0223).
+    // sans qu'on la cherche.
     const sansCommit = open.filter(p => (p.meta.commits ?? []).length === 0)
     if (sansCommit.length > 0) {
       console.log(`\n⚠ ${sansCommit.length} plan(s) ouvert(s) sans aucun commit :`)
@@ -173,7 +173,7 @@ const commands = {
    * `--commit` répare le cas qui n'avait aucun geste : un plan qu'un
    * squash-merge a laissé ouvert sans commit est inclosable — `closeOpenPlans`
    * date la clôture d'après le dernier commit, et il n'y en a pas. C'était un
-   * script jetable à écrire ; c'est une option (T-0223).
+   * script jetable à écrire ; c'est une option.
    *
    * `--help` affiche cette aide **sans rien clore**. Avant, elle clôturait tout.
    */

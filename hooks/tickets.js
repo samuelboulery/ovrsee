@@ -152,7 +152,7 @@ const requireColonne = (colonnes, colonne) => {
 
 /**
  * `plan` est un nom de fichier sous `ovrsee/plans/`, que d'autres lisent en le
- * joignant à ce dossier : un `../` venu de `/api` ou du MCP en sortirait (T-0274).
+ * joignant à ce dossier : un `../` venu de `/api` ou du MCP en sortirait.
  */
 const requirePlan = plan => {
   if (plan === null || isSafePlanFileName(plan)) return plan

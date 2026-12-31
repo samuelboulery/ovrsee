@@ -28,7 +28,7 @@ test('sanitizePageCapture tronque le texte à 400 caractères après filtrage', 
   assert.equal(text.length, 400)
 })
 
-// --- l'extrait d'une page (T-0294) ----------------------------------------
+// --- l'extrait d'une page ----------------------------------------
 
 test('l’extrait préfère la description de la page', () => {
   assert.equal(

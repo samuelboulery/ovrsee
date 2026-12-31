@@ -1,5 +1,5 @@
 /**
- * Le serveur qui répond déjà sur `baseUrl` est-il celui du projet ? (T-0281)
+ * Le serveur qui répond déjà sur `baseUrl` est-il celui du projet ?
  *
  * Le crawl refusait tout port occupé : rien dans une réponse HTTP ne distingue
  * le serveur du projet de celui d'un voisin, et photographier le voisin serait

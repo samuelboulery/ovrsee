@@ -27,7 +27,7 @@ export function Titre({ children }: { children: ReactNode }) {
  * (projet / vue) à gauche, méta optionnelle en mono, contrôles propres à la
  * vue à droite via `children` — segmenté de sous-vue, chips, action
  * primaire : le contenu détaillé de cette zone se pose écran par écran, pas
- * ici (voir T-0088).
+ * ici.
  */
 export function ViewBar({
   projet,

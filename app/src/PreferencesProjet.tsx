@@ -14,7 +14,7 @@
  *
  * « Porter sur le projet » ne veut pas dire « venir du projet » : les commandes
  * ne se lisent jamais dans `ovrsee.config.json`, versionné donc fourni par le
- * dépôt observé (issue #70, T-0216).
+ * dépôt observé.
  *
  * Ils sont sortis de `PreferencesPanel.tsx` sans changer de logique : ce
  * fichier-là dépassait déjà les 800 lignes de `CLAUDE.md`.
@@ -307,7 +307,7 @@ export function BlocAvance({ settings, onSettings }: SectionProps) {
 }
 
 /**
- * Le coffre Obsidian du projet (T-0275).
+ * Le coffre Obsidian du projet.
  *
  * Dans le registre du poste, comme l'accent — plus dans `ovrsee.config.json`,
  * versionné : un dépôt cloné y posait `~` et faisait lire tout le dossier
@@ -385,7 +385,7 @@ export function BlocGitignore({ settings, onSettings }: SectionProps) {
 }
 
 /**
- * La couleur d'accent du projet (T-0215, issue #48).
+ * La couleur d'accent du projet.
  *
  * Elle ne passe pas par `settings` : c'est une préférence de **poste**, tenue
  * par le registre (`hooks/plans.js`, `setProjectAccent`) et non par le fichier

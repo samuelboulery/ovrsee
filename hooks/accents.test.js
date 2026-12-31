@@ -7,7 +7,7 @@ import test from 'node:test'
 import { ACCENT_DEFAUT, ACCENTS, validerAccent } from './accents.js'
 
 /**
- * La palette d'accent par projet (T-0215).
+ * La palette d'accent par projet.
  *
  * Deux choses qu'aucun autre test ne dit : que la liste fermée de `accents.js`
  * et les blocs du design system se recouvrent exactement — un identifiant sans

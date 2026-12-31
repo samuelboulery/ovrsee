@@ -199,7 +199,7 @@ export const fetchSnapshot = (path: string, signal?: AbortSignal) =>
   json<Snapshot>(`/api/project?path=${encodeURIComponent(path)}`, signal)
 
 /**
- * Le graphe d'un projet, et d'où il vient — T-0134.
+ * Le graphe d'un projet, et d'où il vient.
  *
  * Séparé du snapshot pour la même raison que le `signal` existe ci-dessus : le
  * fichier de Graphify pèse 687 ko, et le lire au changement de projet payait à

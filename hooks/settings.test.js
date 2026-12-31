@@ -296,7 +296,7 @@ test('validateSettings : customActions avec text vide rejetées', () => {
   assert.equal(result.customActions[0].label, 'Valide')
 })
 
-// --- projectActions : les actions attachées à un projet (T-0216, issue #79) ---
+// --- projectActions : les actions attachées à un projet ---
 
 test('validateSettings : projectActions valides, indexées par chemin', () => {
   const result = validateSettings({
@@ -402,7 +402,7 @@ test('validateSettings : une clé d’une version antérieure est ignorée', () 
 })
 
 /**
- * Le thème (T-0228, issue #64).
+ * Le thème.
  *
  * Le champ a déjà existé et a été retiré en T-0200 parce qu'il promettait un
  * réglage sans effet. Il revient avec quelque chose derrière, et sur le chemin

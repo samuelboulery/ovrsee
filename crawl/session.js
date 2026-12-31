@@ -1,5 +1,5 @@
 /**
- * La session enregistrée du crawl : hors du dépôt observé (T-0275).
+ * La session enregistrée du crawl : hors du dépôt observé.
  *
  * Elle porte un jeton de session valide. Dans le dépôt, sa seule protection
  * était d'être ignorée par git — un `.gitignore` qu'un `git add -f`, un outil

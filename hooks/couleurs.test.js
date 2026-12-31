@@ -9,7 +9,7 @@ import test from 'node:test'
  *
  * Il avait été posé pour qu'un thème clair puisse exister à côté du sombre,
  * raison retirée par T-0075 quand le clair a été supprimé. Elle est revenue
- * (T-0227) : c'est de nouveau ce test qui empêche le travail de se défaire un
+ * : c'est de nouveau ce test qui empêche le travail de se défaire un
  * composant à la fois.
  *
  * Deux choses ont changé avec lui en T-0230.
@@ -20,7 +20,7 @@ import test from 'node:test'
  * fausses en clair, aucune vue par un test.
  *
  * Et sa liste d'exemptions a disparu. Elle nommait vingt fichiers « portés
- * littéralement depuis la maquette » (T-0074, T-0076, T-0079) ; à la fin du
+ * littéralement depuis la maquette » ; à la fin du
  * chantier, dix-sept n'avaient plus une seule couleur littérale et restaient
  * dispensés du contrôle pour rien. Les trois derniers sont passés aux jetons.
  * Un portage littéral qui se représenterait rouvrirait la liste — mais il
@@ -52,7 +52,7 @@ const HORS_OVRSEE = new Set(['navigateur-webview.ts'])
  * Le hex seul ne suffisait pas : `app/src` portait quinze `rgba()` — six
  * voiles de modale recopiés à l'identique, cinq ombres, et les seules couleurs
  * de texte en dur du dossier — qu'aucun test ne voyait passer. Un thème clair
- * les rendait toutes fausses (T-0230).
+ * les rendait toutes fausses.
  */
 const COULEUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)/g
 

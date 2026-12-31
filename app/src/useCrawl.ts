@@ -38,7 +38,7 @@ function crawlBridge(): CrawlBridge | null {
  *
  * Le processus principal relit le disque et pose la question dans une modale
  * native : ce que le formulaire a saisi n'y entre pas, un rendu compromis
- * pouvant affirmer n'importe quoi (T-0273).
+ * pouvant affirmer n'importe quoi.
  *
  * Sans IPC (mode navigateur), l'appel ne fait rien et rend `null` : aucun
  * accord ne s'y donne, et le crawl n'y est de toute façon pas lançable.
@@ -54,7 +54,7 @@ export const crawlDisponible = (): boolean => crawlBridge() !== null
 export function useCrawl(root: string, onFini: () => void) {
   const [etat, setEtat] = useState<CrawlState>(REPOS)
   // Un refus au lancement (projet inconnu, accord refusé) ne produit aucune
-  // transition d'état : sans lui, le clic ne faisait rien de visible (T-0283).
+  // transition d'état : sans lui, le clic ne faisait rien de visible.
   const [erreur, setErreur] = useState<string | null>(null)
 
   useEffect(() => {

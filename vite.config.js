@@ -42,10 +42,10 @@ export default defineConfig({
   // — donc avant le middleware `/api` ci-dessus. Sans lui, un domaine qui se
   // rebinde sur 127.0.0.1 devient même origine que l'interface, et la garde
   // d'origine de `server/api.js` tombe avec la politique CORS. Les deux
-  // réglages le lèvent en silence, sans rien casser de visible. (T-0193)
+  // réglages le lèvent en silence, sans rien casser de visible.
   //
   // `cors: false` : l'interface est de même origine que `/api`, elle n'en a pas
   // besoin. La politique par défaut de Vite ouvre le serveur à toute origine
-  // `localhost` — `/@fs/` et `/__open-in-editor` compris. (T-0274)
+  // `localhost` — `/@fs/` et `/__open-in-editor` compris.
   server: { port: 5180, strictPort: true, cors: false },
 })

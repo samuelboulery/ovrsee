@@ -130,7 +130,7 @@ export interface Project {
   lastOpened?: string
   /** Identifiant de teinte (`hooks/accents.js`). Absent = le violet par défaut. */
   accent?: string
-  /** Coffre Obsidian choisi sur ce poste (T-0275). Jamais lu dans le dépôt. */
+  /** Coffre Obsidian choisi sur ce poste. Jamais lu dans le dépôt. */
   obsidianVault?: string
 }
 
@@ -235,7 +235,7 @@ export interface SettingsType {
   packageManager: string
   sourceGraphe: string
   customActions?: Action[]
-  /** Les actions attachées à un projet, indexées par son chemin (T-0216). */
+  /** Les actions attachées à un projet, indexées par son chemin. */
   projectActions?: Record<string, Action[]>
   /** La présentation de premier lancement a-t-elle été vue — ou passée ? */
   onboardingVu?: boolean
@@ -243,7 +243,7 @@ export interface SettingsType {
   gitignoreShots?: boolean
   /** `ovrsee/plans/` et `ovrsee/tickets/` doivent-ils être gitignorés ? */
   gitignorePlans?: boolean
-  /** Barre de menus permanente et notifications — voir `hooks/settings.js` (T-0307). */
+  /** Barre de menus permanente et notifications — voir `hooks/settings.js`. */
   notifications?: {
     barreDeMenus: boolean
     lancerAuDemarrage: boolean
@@ -284,7 +284,7 @@ export interface Snapshot {
     orphanShots?: string[]
   } | null
   scans: Scan[]
-  /** Du code a changé depuis le dernier scan réussi (T-0284). Absent d'un serveur antérieur. */
+  /** Du code a changé depuis le dernier scan réussi. Absent d'un serveur antérieur. */
   capturesPerimees?: boolean
   /** slug de page → captures successives, de la plus récente à la plus ancienne */
   shots: Record<string, string[]>
@@ -482,7 +482,7 @@ const compterTickets = (tickets: Ticket[], colonneCompte: (colonne: string) => b
 
 /**
  * Tous les tickets du plan sont en colonne finale — de quoi proposer de le
- * clore (T-0295). Un plan sans ticket n'est pas soldé : rien ne le dit fini.
+ * clore. Un plan sans ticket n'est pas soldé : rien ne le dit fini.
  * Les epics sont ignorés, leur `colonne` est inerte.
  */
 export const planSolde = (plan: string, tickets: Ticket[], board: Colonne[]): boolean => {

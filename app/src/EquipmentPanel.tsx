@@ -192,7 +192,7 @@ export function EquipmentPanel({
         // d'intégration. Le principal relit le disque et pose la question.
         // Un refus ne bloque rien ici, mais il bloquera le crawl du prochain
         // commit : il se dit dans la liste, plutôt que de se découvrir plus
-        // tard dans un scan échoué (T-0282).
+        // tard dans un scan échoué.
         const configEcrite = form.ecrireConfig
         void approuverCrawl(root).then(accord => {
           if (accord === false && configEcrite) {

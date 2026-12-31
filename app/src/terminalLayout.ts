@@ -7,7 +7,7 @@ import { t, type TranslationKey } from './i18n'
  * La disposition du panneau terminal : où il va, comment il se mesure, comment
  * on la nomme et comment on la dessine.
  *
- * Sorti de `Terminal.tsx` (T-0241), qui repassait au-dessus du plafond de 800
+ * Sorti de `Terminal.tsx`, qui repassait au-dessus du plafond de 800
  * lignes. Rien ici ne connaît une session ni un pty — ce sont des fonctions du
  * seul mot `bottom` / `side` / `full`, et c'est ce qui en fait un module.
  *

@@ -3,7 +3,7 @@
  *
  * Six fichiers portaient ces deux fonctions au caractère près — même `try`,
  * même repli, même commentaire sur `execFile` sans shell. Le geste est celui
- * de `principal.js` (T-0204) : une définition, six importateurs.
+ * de `principal.js` : une définition, six importateurs.
  *
  * Ce n'est pas une économie de lignes. Une correction faite sur une copie
  * laissait les cinq autres derrière, et rien ne l'aurait dit.

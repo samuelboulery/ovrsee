@@ -1,5 +1,5 @@
 /**
- * Le cycle de vie façon CleanMyMac (T-0305) : un seul processus, deux états.
+ * Le cycle de vie façon CleanMyMac : un seul processus, deux états.
  *
  * | État                 | Fenêtre  | Dock           | Tray | Terminaux de l'app |
  * |----------------------|----------|----------------|------|--------------------|

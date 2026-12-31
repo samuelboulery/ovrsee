@@ -36,7 +36,7 @@ const iconeCommande = (): Record<string, ComponentType<IconProps>> => ({
 /**
  * La bande des commandes, à côté du terminal.
  *
- * Sortie de `Terminal.tsx` (T-0241) : c'est de l'affichage pur — elle ne
+ * Sortie de `Terminal.tsx` : c'est de l'affichage pur — elle ne
  * connaît ni pty, ni session, ni xterm. Ce qu'elle sait faire d'un clic lui est
  * donné (`onActiver`, `onRecharger`, `onOuvrirPreferences`), et c'est ce qui
  * rend le découpage sûr : le panneau reste dans le morceau chargé en `lazy()`,
@@ -48,7 +48,7 @@ const iconeCommande = (): Record<string, ComponentType<IconProps>> => ({
  *
  * Dans le panneau, jamais dans la barre d'outils du terminal : un bouton qui
  * commande un panneau se tient dedans, et replié il reste le seul contenu de
- * la bande — c'est ce qui dit que le panneau existe encore (T-0225).
+ * la bande — c'est ce qui dit que le panneau existe encore.
  *
  * Le chevron pointe vers le geste : vers le bord quand il replie, vers le
  * centre quand il rouvre. En disposition « côté », la bande est en bas et les

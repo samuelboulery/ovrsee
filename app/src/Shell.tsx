@@ -2,7 +2,7 @@
  * La coque de la fenêtre : barre latérale, sélecteur de projet, rail des vues,
  * et les deux petits blocs qui bordent le contenu (badge de scan, message).
  *
- * Sorti d'`App.tsx` (T-0206). Tout ce qui est ici prend son état en props —
+ * Sorti d'`App.tsx`. Tout ce qui est ici prend son état en props —
  * c'est ce qui rendait la découpe possible sans faire circuler l'état de la
  * fenêtre : `App()` lui-même n'a pas bougé.
  */
@@ -77,9 +77,9 @@ export function ScanBadge({ scan, perime = false }: { scan: ReturnType<typeof la
   return (
     <div
       // La raison d'un échec se lit au survol, depuis n'importe quel onglet —
-      // pas seulement dans le bandeau de l'onglet Produit (T-0282).
+      // pas seulement dans le bandeau de l'onglet Produit.
       // Périmé, la pastille passe en avertissement : la capture n'est pas
-      // fausse, mais elle ne montre plus le code d'aujourd'hui (T-0284).
+      // fausse, mais elle ne montre plus le code d'aujourd'hui.
       title={scan.ok ? (perime ? t('scan.stale') : undefined) : scan.error}
       style={s(
         'display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-family: var(--font-mono); color: var(--color-text-quaternary);',
@@ -121,7 +121,7 @@ export function Message({ text, onRetry }: { text: string; onRetry?: () => void 
 /**
  * Une erreur qui n'empêche pas de lire : préférences non écrites, accent,
  * projet non ouvert. Elle se dit au-dessus de l'onglet et se ferme — le
- * plein écran est réservé à la lecture impossible du snapshot (T-0287).
+ * plein écran est réservé à la lecture impossible du snapshot.
  */
 export function Bandeau({ text, onClose }: { text: string; onClose: () => void }) {
   return (
@@ -562,7 +562,7 @@ function ProjectRow({
   /**
    * L'état de la session Claude de ce projet, ou `null` s'il n'en a aucune
    * d'ouverte dans cette instance. Les deux se distinguent à l'écran : un
-   * projet sans session n'est pas un projet au repos (T-0217).
+   * projet sans session n'est pas un projet au repos.
    */
   etat: EtatSession | null
   /** Rang du projet dans la liste, pour les neuf premiers : ce qu'écrit son raccourci. */

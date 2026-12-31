@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 
 import { memeServeur, titreHtml, titreServi } from './serveur.js'
 
-// --- réutiliser le serveur déjà lancé (T-0281) -----------------------------
+// --- réutiliser le serveur déjà lancé -----------------------------
 
 test('le titre se lit dans le HTML servi', () => {
   assert.equal(titreHtml('<html><head><title> Ovrsee </title></head></html>'), 'Ovrsee')

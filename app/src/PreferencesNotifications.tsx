@@ -4,7 +4,7 @@ import { Row, SectionTitle, Switch } from './PreferencesControls'
 import { s } from './style'
 
 /**
- * La section Notifications (T-0307) : le modèle CleanMyMac et ce qui notifie.
+ * La section Notifications : le modèle CleanMyMac et ce qui notifie.
  *
  * Tout est relu par le principal et par le hook à chaque usage
  * (`readSettings()`) : rien à redémarrer, sauf la LaunchAgent, que le principal

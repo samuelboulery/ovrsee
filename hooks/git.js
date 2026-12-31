@@ -9,7 +9,7 @@
  *
  * L'ovrsee lit un dépôt **avant** que quiconque ait accordé quoi que ce soit :
  * l'inscrire au registre suffit à déclencher `snapshot()`, donc `git status`.
- * L'accord gardé dans `trust.json` (T-0190) ne couvre que la ligne `dev` du
+ * L'accord gardé dans `trust.json` ne couvre que la ligne `dev` du
  * crawl, et il arrive bien plus tard. Sans la garde ci-dessous, « inscrire un
  * projet » exécutait donc du code de ce projet — exactement ce que l'invariant
  * du cadrage interdit.

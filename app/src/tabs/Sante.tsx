@@ -37,7 +37,7 @@ export function Sante({
   const [erreurCloture, setErreurCloture] = useState<string | null>(null)
 
   // Sans `plan`, tous les plans ouverts. Un plan que le serveur laisse ouvert
-  // (aucun commit) dit pourquoi : `closed` vide ne suffisait pas (T-0288).
+  // (aucun commit) dit pourquoi : `closed` vide ne suffisait pas.
   const clore = (plan?: string) => {
     if (clotureEnCours) return
     setClotureEnCours(true)
@@ -154,7 +154,7 @@ export function Sante({
                       {t('sante.active_badge')}
                     </span>
                   )}
-                  {/* Proposer, jamais clore seul : la clôture reste un geste (T-0295). */}
+                  {/* Proposer, jamais clore seul : la clôture reste un geste. */}
                   {planSolde(plan.file, snapshot.tickets ?? [], snapshot.board ?? []) && (
                     <button
                       type="button"

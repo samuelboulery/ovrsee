@@ -1,5 +1,5 @@
 /**
- * La palette fermée des accents de projet (T-0215, issue #48).
+ * La palette fermée des accents de projet.
  *
  * Ne porte que des identifiants : **aucune valeur hex ici**. Les couleurs
  * vivent dans `_ds/ovrsee/styles.css`, un bloc `[data-accent='…']` par teinte,

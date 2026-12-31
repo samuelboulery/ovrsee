@@ -4,7 +4,7 @@
  * `playwright-core` voyage dans le paquet, aucun navigateur ne l'accompagne —
  * `channel: 'chrome'` prend celui du système. Sans lui, Playwright lève un
  * message qui envoie installer un Chromium par `npx` : une fausse piste pour
- * qui a installé Ovrsee depuis un DMG (T-0283).
+ * qui a installé Ovrsee depuis un DMG.
  */
 
 import { chromium } from 'playwright-core'

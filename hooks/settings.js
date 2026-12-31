@@ -39,7 +39,7 @@ export const DEFAULT_SETTINGS = {
   // `system` et pas `dark` : c'est ce que demande l'issue #64, et la
   // conséquence est assumée — un poste réglé en clair voit l'application
   // changer d'apparence à la mise à jour. Le champ a existé puis a été retiré
-  // en T-0200 faute d'un thème clair derrière ; il en a un (T-0227).
+  // en T-0200 faute d'un thème clair derrière ; il en a un.
   theme: 'system',
   langue: 'fr',
   densiteActivite: { granularite: 'semaine', fenetre: '3mois' },
@@ -74,7 +74,7 @@ export const DEFAULT_SETTINGS = {
   // ce réglage : captures ignorées, plans/tickets versionnés.
   gitignoreShots: true,
   gitignorePlans: false,
-  // Le modèle CleanMyMac (T-0305, T-0307) : fermer la fenêtre laisse l'item de
+  // Le modèle CleanMyMac : fermer la fenêtre laisse l'item de
   // barre de menus, et c'est lui qui relaie les notifications des sessions
   // lancées hors de l'app. Le seuil vient du mod `notif` de claude-config, qui
   // le portait en dur : une fin de tour plus courte que lui n'est pas une
@@ -314,12 +314,12 @@ export function mergeSettings(global, project = {}) {
   // ouvrirait l'exécution de commandes arbitraires côté terminal (issue #70).
   // `customActions` et `projectActions` sont là pour la même raison : les
   // actions d'un projet vivent dans ce fichier-ci, indexées par chemin, jamais
-  // dans l'`ovrsee.config.json` du dépôt observé (T-0216).
+  // dans l'`ovrsee.config.json` du dépôt observé.
 
   validerEnum(out, 'packageManager', project.packageManager, ['pnpm', 'npm', 'yarn', 'bun'])
   validerEnum(out, 'sourceGraphe', project.sourceGraphe, ['auto', 'graphify', 'obsidian'])
 
-  // `gitignoreShots` n'est plus surchargeable (T-0275) : un dépôt qui pose
+  // `gitignoreShots` n'est plus surchargeable : un dépôt qui pose
   // `false` faisait versionner les captures d'un crawl authentifié — des pages
   // privées de l'utilisateur, prêtes à partir au prochain push.
   if (typeof project.gitignorePlans === 'boolean') {

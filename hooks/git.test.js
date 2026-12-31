@@ -253,6 +253,8 @@ function signer(dir, dehors) {
       'printf -- "-----BEGIN PGP SIGNATURE-----\\n\\nAA==\\n-----END PGP SIGNATURE-----\\n"\n',
   )
   chmodSync(signeur, 0o755)
+  // Un poste réglé en `gpg.format=ssh` n'appellerait jamais `gpg.program`.
+  sh(dir, ['config', 'gpg.format', 'openpgp'])
   writeFileSync(join(dir, 'c.txt'), 'signé\n')
   sh(dir, ['add', 'c.txt'])
   sh(dir, ['-c', `gpg.program=${signeur}`, 'commit', '-q', '-S', '-m', 'signé'])

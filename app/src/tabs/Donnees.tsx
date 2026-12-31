@@ -13,7 +13,7 @@ import type { IntegrationsBridge } from '../pty'
  * Lu directement sur `window`. Le *type* du pont vient de `pty.ts`, jamais de
  * `useTerminal.ts` : ce dernier charge `@xterm/xterm` et sa feuille de style,
  * absents du rendu serveur des tests (`render.test.tsx`) — et le tirer ici
- * annulerait le morceau paresseux du terminal (T-0133).
+ * annulerait le morceau paresseux du terminal.
  */
 const bridge = (): IntegrationsBridge | null => {
   if (typeof window === 'undefined') return null
@@ -113,7 +113,7 @@ const NON_DATE =
  * la fait mieux et à jour à chaque commit ; un coffre écrit à la main ne peut
  * donc pas primer sur lui. Reste à ne pas laisser le champ sans effet visible.
  */
-/** `ovrsee.config.json` désigne un coffre que l'ovrsee ne lit plus : le dire (T-0275). */
+/** `ovrsee.config.json` désigne un coffre que l'ovrsee ne lit plus : le dire. */
 function CoffreDuDepot({ chemin }: { chemin: string }) {
   return (
     <div
@@ -201,7 +201,7 @@ function confStyle(conf: 'EXTRACTED' | 'INFERRED' | 'AMBIGUOUS' | 'LIVE'): strin
 }
 
 /**
- * Le dernier graphe lu, par racine de projet — T-0208.
+ * Le dernier graphe lu, par racine de projet.
  *
  * L'onglet est en rendu conditionnel : le quitter le démonte, y revenir refait
  * l'aller-retour de 687 ko. Une `Map` à portée de module survit au démontage

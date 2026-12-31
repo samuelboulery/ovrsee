@@ -1,5 +1,5 @@
 /**
- * Les images collées dans un ticket (T-0219, issue #54) : `ovrsee/tickets/images/`,
+ * Les images collées dans un ticket : `ovrsee/tickets/images/`,
  * un fichier par image, nommé d'après l'identifiant de son ticket.
  */
 
@@ -29,7 +29,7 @@ const PREFIXE_WEBP = 'data:image/webp;base64,'
 /**
  * Écrit une image collée dans un ticket, et rend son chemin depuis la racine.
  *
- * **Une image de ticket est une donnée du dépôt** (T-0219, issue #54) : elle vit
+ * **Une image de ticket est une donnée du dépôt** : elle vit
  * sous `ovrsee/tickets/`, donc elle suit le réglage `gitignorePlans` sans qu'un
  * bloc `.gitignore` de plus existe. Le chemin rendu est relatif à la racine du
  * dépôt, pas à `ovrsee/`, parce que c'est ce que `mediaUrl()` → `/api/media`

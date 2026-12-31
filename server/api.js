@@ -259,7 +259,7 @@ function projectAction(body) {
       return list()
     }
 
-    // Le coffre Obsidian : une préférence de poste, comme l'accent (T-0275).
+    // Le coffre Obsidian : une préférence de poste, comme l'accent.
     case 'vault': {
       if (!known()) return { status: 404, json: { error: 'projet inconnu' } }
       if (!setProjectVault(path, body?.vault)) {
@@ -389,7 +389,7 @@ function ticketAction(body, root) {
       case 'delete':
         return deleteTicket(ovrseeDir, file) ? list() : absent()
 
-      // Une image collée dans le corps d'un ticket (T-0219, issue #54).
+      // Une image collée dans le corps d'un ticket.
       // Seule action de cette route à ne pas rendre le tableau : l'appelant a
       // besoin du chemin pour l'insérer au curseur, et rien du ticket n'a
       // changé — c'est l'`update` du corps qui suivra qui le fera.
@@ -575,9 +575,9 @@ export function resolve(url, cwd = process.cwd(), request = {}) {
 
     // Clore des plans — même geste que `pnpm ovrsee:close` en CLI, juste
     // déclenché depuis l'UI. Sans `plan`, tous les plans ouverts, comme le CLI
-    // sans argument ; avec, celui-là seul (T-0295). `closeOpenPlans` refuse de
+    // sans argument ; avec, celui-là seul. `closeOpenPlans` refuse de
     // clore un plan sans commit : ses raisons partent dans `log`, sans quoi
-    // l'interface ne voyait qu'un `closed` vide (T-0288). `avancerTicketsClos`
+    // l'interface ne voyait qu'un `closed` vide. `avancerTicketsClos`
     // fait suivre les tickets liés, comme le CLI (hooks/ovrsee-cli.js).
     case '/api/plans/close-active': {
       if (method !== 'POST') return { status: 405, json: { error: 'méthode non permise' } }

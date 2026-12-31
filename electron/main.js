@@ -127,7 +127,7 @@ async function serveUi(pathname) {
           "script-src 'self'",
           // `unsafe-inline` pour les styles est nécessaire : toute la mise en
           // forme du port est en attributs `style`, copiés de la maquette.
-          // Le système Ovrsee (T-0045) ne charge plus de police par CDN — la
+          // Le système Ovrsee ne charge plus de police par CDN — la
           // pile système sert tant que les woff2 IBM Plex ne sont pas
           // auto-hébergés (voir le plan de refonte) — donc plus d'origine
           // Google à autoriser ici. Aucun script distant n'est autorisé.
@@ -185,7 +185,7 @@ let principale = null
  *
  * Ce sont les `--color-bg` du design system, recopiés : le processus principal
  * ne lit pas de CSS. Ils étaient en dur à `#0e0f18`, une valeur qui ne
- * correspondait ni au fond de l'application ni à rien d'autre (T-0231).
+ * correspondait ni au fond de l'application ni à rien d'autre.
  */
 const FONDS = { dark: '#08090a', light: '#eceef1' }
 
@@ -445,7 +445,7 @@ app.whenReady().then(() => {
       devEnQuestion.add(projectPath)
       try {
         // Un refus se dit : rendre l'état seul ne produisait aucune transition,
-        // et le clic sur « Crawler » semblait n'avoir rien fait (T-0282).
+        // et le clic sur « Crawler » semblait n'avoir rien fait.
         if (!(await demanderAccord(event.sender, projectPath, dev))) {
           return { error: "commande dev non approuvée — le crawl restera bloqué tant qu'elle ne l'est pas" }
         }
@@ -473,7 +473,7 @@ app.whenReady().then(() => {
    * Plus d'accord tacite quand le disque disait ce que le rendu affirmait avoir
    * saisi : un rendu compromis — il affiche du markdown du dépôt — écrivait la
    * config par `/api/init` puis envoyait la même chaîne, et la commande passait
-   * sans qu'aucune modale paraisse (T-0273). La saisie du formulaire ne prouve
+   * sans qu'aucune modale paraisse. La saisie du formulaire ne prouve
    * rien que le principal puisse vérifier : l'accord se donne dans la modale.
    */
   ipcMain.handle('crawl:approve', async (event, projectPath) => {
@@ -621,7 +621,7 @@ app.whenReady().then(() => {
     // Le thème des DevTools n'est pas une option de l'API : `themeSource` est
     // ce qui le décide, et `app:theme` l'a déjà posé pour toute l'application.
     // Le reposer ici — ce qui se faisait, avec la valeur résolue du rendu —
-    // refigeait le suivi du poste sous « système » (T-0242).
+    // refigeait le suivi du poste sous « système ».
     //
     // Écarté : poser `uiTheme` dans le `localStorage` de la page DevTools.
     // C'est la recette qui circule, elle ne fait plus rien — vérifié sur deux
@@ -681,7 +681,7 @@ app.whenReady().then(() => {
   })
 
   /**
-   * Accorde la chrome native au thème du rendu (T-0231).
+   * Accorde la chrome native au thème du rendu.
    *
    * `nativeTheme.themeSource` décide les menus natifs, les dialogues, les
    * ascenseurs de l'OS et les DevTools. Il n'était atteint qu'en ouvrant les
@@ -694,7 +694,7 @@ app.whenReady().then(() => {
    * `themeSource` forcé surcharge `prefers-color-scheme` dans tous les rendus :
    * recevoir la valeur résolue de « système » figeait la requête média du rendu
    * sur ce qu'il venait d'y écrire, son écouteur ne se réveillait plus, et
-   * basculer l'apparence du poste ne faisait plus rien (T-0242). C'est donc ici
+   * basculer l'apparence du poste ne faisait plus rien. C'est donc ici
    * qu'on tranche, `nativeTheme` étant le seul à voir le poste sans passer par
    * une requête média qu'il surcharge lui-même. Une valeur inattendue vaut
    * `system`, le défaut de `hooks/settings.js`.
@@ -757,7 +757,7 @@ app.whenReady().then(() => {
   })
 
   // `--barre-de-menus` : lancé par la LaunchAgent à l'ouverture de session,
-  // sans fenêtre ni Dock (T-0305).
+  // sans fenêtre ni Dock.
   if (process.argv.includes(SANS_FENETRE)) app.dock?.hide()
   else principale = createWindow()
 

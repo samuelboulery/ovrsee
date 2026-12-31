@@ -130,7 +130,7 @@ export function shellRun(commande) {
  *   hérite les marqueurs de session. Ce qu'il démarre se croirait fils d'une
  *   autre session.
  * - Les jetons du poste (`JETONS_DU_POSTE`) : la commande `dev` est fournie
- *   par le dépôt observé, pas par la personne qui le regarde (T-0275). Liste
+ *   par le dépôt observé, pas par la personne qui le regarde. Liste
  *   nommée, pas un motif : un `dev` qui lit une variable légitime ne doit pas
  *   casser.
  * - `LANG` manque souvent aux applications graphiques.

@@ -41,7 +41,7 @@ asar: true
 asarUnpack:
   - node_modules/node-pty/**
 
-# Fuses : ce que le binaire refuse avant même de lire le code (T-0273). Sans
+# Fuses : ce que le binaire refuse avant même de lire le code. Sans
 # eux, `NODE_OPTIONS=--require …` ou `--inspect` faisaient exécuter n'importe
 # quoi à l'application signée, et l'asar se remplaçait sans que rien ne le voie.
 # `runAsNode` reste ouvert : le crawl et les hooks de `~/.claude/settings.json`
@@ -61,34 +61,20 @@ electronFuses:
   enableCookieEncryption: true
   resetAdHocDarwinSignature: true
 
-# Publie sur l'onglet Releases du dépôt — public : le binaire est
-# téléchargeable par n'importe qui, sans compte. La CI y attache les installeurs
-# à chaque tag `v*`, voir .github/workflows/release.yml.
-publish:
-  provider: github
-  owner: samuelboulery
-  repo: ovrsee
-
 mac:
   category: public.app-category.developer-tools
   target:
     - target: dmg
       arch: [arm64]
   darkModeSupport: true
-  # Les boutons Autoriser/Refuser d'une notification (T-0306) n'apparaissent
+  # Les boutons Autoriser/Refuser d'une notification n'apparaissent
   # que si l'app est signée — l'ad hoc de `resetAdHocDarwinSignature` est à
   # éprouver — et déclare le style « alerte » (doc Electron, NotificationAction).
   extendInfo:
     NSUserNotificationAlertStyle: alert
-  # Pas de signature ni de notarisation, et le dépôt est public depuis la
-  # 1.0.0-beta : ce n'est donc plus « en attendant la distribution publique »,
-  # c'est une dette assumée, suivie par T-0192. Ce qui la rend tenable est
-  # l'absence d'auto-updater — le jour où l'un des deux change, l'autre doit
-  # changer avec. Gatekeeper se contourne au premier lancement (clic droit >
-  # Ouvrir), et SECURITY.md dit comment vérifier l'empreinte.
+  # Ni signature ni notarisation : Gatekeeper se contourne au premier lancement
+  # (clic droit > Ouvrir).
   identity: null
-  # Sans version dans le nom : un lien /releases/latest/download/… reste
-  # valable d'une sortie à l'autre.
   artifactName: 'Ovrsee-mac-${arch}.${ext}'
 
 win:

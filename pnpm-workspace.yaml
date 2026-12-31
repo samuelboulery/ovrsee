@@ -46,11 +46,22 @@ patchedDependencies:
 # À retirer quand electron-builder aura suivi — `pnpm audit` le dira.
 overrides:
   '@xmldom/xmldom@<0.8.15': 0.8.15
-  'fast-uri@<3.1.8': 3.1.8
+  'fast-uri@<3.1.9': 3.1.9
   'js-yaml@>=4 <4.3.2': 4.3.2
-  'undici@>=6 <6.29.0': 6.29.0
-  'undici@>=7 <7.30.0': 7.30.0
+  'undici@>=7 <7.30.1': 7.30.5
   'brace-expansion@<1.1.21': 1.1.21
   'brace-expansion@>=2 <2.1.7': 2.1.7
   'brace-expansion@>=5 <5.0.12': 5.0.12
   'http-cache-semantics@<4.3.0': 4.3.0
+  'cross-spawn@>=7 <7.1.1': 7.1.2
+  'semver@<5.7.3': 5.7.3
+  'semver@>=6 <6.3.2': 6.3.2
+  'semver@>=7 <7.8.6': 7.8.6
+  # Trois exceptions à la règle « même majeure » : aucun correctif n'existe dans
+  # la branche d'origine. tar 8 change d'API : app-builder-lib n'en appelle que
+  # `extract({ file, cwd, strip })`, qui tient (sa cible `tar`, elle, n'est pas
+  # utilisée ici), mais node-gyp 12 l'appelle en flux et casserait, d'où node-gyp
+  # 13, qui le prend en charge. Preuve : `electron-builder --mac --dir`.
+  'tar@<8.2.1': 8.2.3
+  'node-gyp@<13.2.0': 13.2.0
+  'minimatch@>=7 <11.0.8': 11.0.28
